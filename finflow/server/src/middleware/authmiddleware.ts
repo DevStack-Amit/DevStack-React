@@ -15,6 +15,7 @@ function authMiddleware(req: Request, res: Response, next: NextFunction): void {
   try {
 
     const authHeader = req.headers.authorization
+    
     const token = authHeader?.split(' ')[1] // bearer jo add kiya tha vo remove krke 1 index ki value utha li 
 
   

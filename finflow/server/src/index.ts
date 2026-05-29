@@ -1,5 +1,4 @@
 // as now we are inside ts project import can be done like this way 
-
 import express from 'express';
 
 import cors from 'cors'; 
@@ -7,6 +6,10 @@ import cors from 'cors';
 
 import dotenv from 'dotenv'; // same as told in db.js
 import AuthRouters from "./routes/auth";
+import TransactionRouters from './routes/transactions';
+import DashboardRouters from './routes/dashboard';
+import BudgetRouters from './routes/budgets';
+
 import sql from './db'; // ye pool ko import krliya mtlb requests of users 
 
 dotenv.config();
@@ -15,6 +18,9 @@ const app = express(); // this is for creating object for calling
 const PORT = process.env.PORT || 5000; // port no. fetched from env or 5000
 app.use(express.json()); // to fetch json data and use
 app.use('/api/v1/auth', AuthRouters)
+app.use('/api/v1/transactions' , TransactionRouters);
+app.use('/api/v1/budgets', BudgetRouters)
+app.use('/api/v1/dashboard', DashboardRouters)
 app.use(cors()); //????
 
 // this route tells us about health of the server when we call get request on health route 

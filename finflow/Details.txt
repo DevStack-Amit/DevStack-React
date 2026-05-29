@@ -1,0 +1,2 @@
+Created dashboard.ts because it reduces api calls instead of 3-4 from frontend in one request
+we can get everything  and the frontend shouldn't contain business logic l
